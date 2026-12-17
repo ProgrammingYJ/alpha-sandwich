@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://aseprite/result.png" id="1_bpwhp"]
+[ext_resource type="Texture2D" path="res://aseprite/sauce.png" id="2_nebxk"]
+[ext_resource type="Texture2D" path="res://aseprite/ingredeint.png" id="3_20ioh"]
+[ext_resource type="Script" path="res://script/result.gd" id="script"]
+
+[node name="result" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Result" type="Sprite2D" parent="."]
+position = Vector2(579, 149)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_bpwhp")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 947.0
+offset_top = 535.0
+offset_right = 1069.0
+offset_bottom = 612.0
+theme_override_font_sizes/font_size = 50
+text = "back"
+
+[node name="Sauce" type="Sprite2D" parent="."]
+position = Vector2(197, 354)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_nebxk")
+
+[node name="Ingredeint" type="Sprite2D" parent="."]
+position = Vector2(207, 462)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_20ioh")
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://aseprite/title.png" id="1_dls6s"]
+[ext_resource type="Script" path="res://script/opening.gd" id="script"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Title" type="Sprite2D" parent="."]
+position = Vector2(600, 176)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_dls6s")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 38.0
+offset_right = 68.0
+offset_bottom = 78.0
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 412.0
+offset_top = 322.0
+offset_right = 680.0
+offset_bottom = 399.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "start game"
+
+[connection signal="button_down" from="Control/Button" to="." method="_on_button_button_down"]

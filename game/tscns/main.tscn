@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://aseprite/background.png" id="1_kgkoa"]
+[ext_resource type="PackedScene" path="res://tscns/bread.tscn" id="2_ccfy1"]
+[ext_resource type="Texture2D" path="res://assets/item/heart.png" id="4_t5uwc"]
+[ext_resource type="Texture2D" path="res://assets/item/selctions.png" id="5_5yod8"]
+[ext_resource type="Script" path="res://script/main.gd" id="script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d36ai"]
+size = Vector2(1152, 40)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Background" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(576, 324)
+texture = ExtResource("1_kgkoa")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("2_ccfy1")]
+position = Vector2(144, 500)
+
+[node name="spawntimer" type="Timer" parent="."]
+autostart = true
+
+[node name="heart" type="Sprite2D" parent="."]
+position = Vector2(100, 100)
+texture = ExtResource("4_t5uwc")
+
+[node name="item_selection" type="Sprite2D" parent="."]
+position = Vector2(1052, 100)
+texture = ExtResource("5_5yod8")
+
+[node name="RigidBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(576, 570)
+shape = SubResource("RectangleShape2D_d36ai")
+
+[node name="ColorRect" type="ColorRect" parent="RigidBody2D"]
+offset_top = 550.0
+offset_right = 1152.0
+offset_bottom = 590.0
+
+[connection signal="timeout" from="spawntimer" to="." method="obstacle_spawn"]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/item/heart.png" id="1_q1sle"]
+[ext_resource type="Script" path="res://script/object.gd" id="script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cuiwh"]
+radius = 48.0
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(3, -2)
+texture = ExtResource("1_q1sle")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cuiwh")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(3, -2)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

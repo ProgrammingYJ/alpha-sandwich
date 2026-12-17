@@ -1,0 +1,24 @@
+config_version=5
+
+[application]
+
+config/name="sandwich"
+run/main_scene="res://tscns/opening.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[autoload]
+
+Global="*res://script/global.gd"
+
+[display]
+
+window/size/mode=1
+window/size/initial_position_type=0
+window/size/resizable=false
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

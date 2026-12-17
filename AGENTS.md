@@ -10,10 +10,12 @@
 
 ## 파일을 수정하기 전에
 
-현재 저장소에는 Godot 웹 배포본이 있다. 편집용 원본 프로젝트(`project.godot`, `.tscn`, `.gd`)는 포함되어 있지 않다.
+루트에는 웹 배포본이 있고, `game/`에는 작년 배포본에서 복원한 Godot 4.5 프로젝트가 있다. 편집할 때는 `game/project.godot`을 연다.
 
 | 파일 | 용도 |
 | --- | --- |
+| `game/tscns/`, `game/script/` | 장면과 게임 규칙. 충돌 효과는 `main.gd`, 이동과 그림은 `object.gd`, 점프는 `bread.gd`에서 처리 |
+| `game/assets/` | 재료, 소스, 빵에 바른 모습, 아이템, 장애물 이미지 |
 | `index.html` | 게임 캔버스, 로딩 화면, 엔진 실행 설정 |
 | `sandwich.png` | 로딩 화면 이미지(800×600) |
 | `sandwich.icon.png`, `sandwich.apple-touch-icon.png` | 브라우저 및 홈 화면 아이콘(각 180×180) |
@@ -21,10 +23,18 @@
 | `sandwich.js`, `sandwich.wasm`, `sandwich.audio.*.js` | Godot 웹 실행 파일과 오디오 처리 코드 |
 
 - 게임 속 재료 그림을 바꿀 때는 원본 프로젝트에서 해당 아이템이 참조하는 리소스를 찾는다. 루트의 `sandwich.png`를 바꾸면 로딩 화면이 바뀐다.
-- 아이템이나 규칙을 추가할 때는 원본 프로젝트에서 수정한 뒤 웹용으로 다시 내보낸다. 원본을 찾을 수 없으면 필요한 파일과 작업 가능한 범위를 알린다. 생성된 엔진 코드와 바이너리는 직접 편집하지 않는다.
+- 아이템이나 규칙을 추가할 때는 `game/`에서 수정한 뒤 웹용으로 다시 내보낸다. 생성된 엔진 코드와 바이너리는 직접 편집하지 않는다.
 - 다시 내보낼 때는 기존 `index.html`의 변경 사항을 비교하고, `GODOT_CONFIG.fileSizes`의 값이 새 `.pck`와 `.wasm`의 실제 바이트 수와 일치하는지 확인한다.
 
 ## 로컬 실행과 검증
+
+게임을 수정했다면 저장소 루트에서 Godot 4.5로 아래 명령을 실행한다. `godot`은 로컬 실행 파일 경로로 대체할 수 있다. 내보낸 뒤 `index.html`의 `sandwich.pck` 크기를 갱신한다.
+
+```powershell
+godot --headless --path game --import
+godot --headless --fixed-fps 60 --path game --script "$PWD\tests\obstacles.gd"
+godot --headless --path game --export-pack Web "$PWD\sandwich.pck"
+```
 
 저장소 루트에서 다음 명령을 실행하고 브라우저로 <http://127.0.0.1:8000/>을 연다. 서버는 `Ctrl+C`로 종료한다.
 
