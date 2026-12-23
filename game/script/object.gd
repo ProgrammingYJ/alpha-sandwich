@@ -22,7 +22,7 @@ func set_image(item: String) -> void:
 	tag = item
 	var sprite = $Sprite2D
 	match item:
-		"cheeze", "ham", "lettuce", "tomato":
+		"cheeze", "ham", "lettuce", "tomato", "banana_slice", "corn":
 			sprite.texture = load("res://assets/ingredient/%s.png" % item)
 			spread_image = sprite.texture
 		"heart":

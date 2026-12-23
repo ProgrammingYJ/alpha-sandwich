@@ -40,6 +40,7 @@ func _run() -> void:
 	root.add_child(main)
 	current_scene = main
 	main.get_node("spawntimer").stop()
+	_menu()
 	_hit("nutella", "sauce")
 	_hit("cheeze", "ingredient")
 	_hit("ham", "ingredient")
@@ -77,6 +78,18 @@ func _run() -> void:
 	await _flight()
 	print("장애물 테스트 실패 %d건" % failures)
 	quit(1 if failures else 0)
+
+
+func _menu() -> void:
+	var menu = main.sauces + main.ingredients
+	menu.sort()
+	_check(menu == ["banana_slice", "cheeze", "corn", "cream", "ham", "ketchup", "lettuce",
+		"mayonezu", "nutella", "peanut", "strawberry", "tomato"], "재료 메뉴 12종")
+	for tag in menu:
+		var obj = load("res://tscns/object.tscn").instantiate()
+		obj.set_image(tag)
+		_check(obj.get_node("Sprite2D").texture != null and obj.spread_image != null, tag + " 이미지")
+		obj.free()
 
 
 func _frames(count: int) -> void:

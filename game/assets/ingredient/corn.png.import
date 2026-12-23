@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdscqhlhyifua"
-path="res://.godot/imported/spread_apple.png-85909383c8fa9ff808f4b63ac6fab5f4.ctex"
+uid="uid://mas473iea0jx"
+path="res://.godot/imported/corn.png-7ad136ec80493b34dbdd880bc82543ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/spread/spread_apple.png"
-dest_files=["res://.godot/imported/spread_apple.png-85909383c8fa9ff808f4b63ac6fab5f4.ctex"]
+source_file="res://assets/ingredient/corn.png"
+dest_files=["res://.godot/imported/corn.png-7ad136ec80493b34dbdd880bc82543ae.ctex"]
 
 [params]
 
